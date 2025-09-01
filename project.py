@@ -9,6 +9,8 @@ running = True
 ball = pygame.Rect(screen.get_width()/2-15, screen.get_height()/2-15,30,30)
 ball_speed_x = 5*random.choice((1,-1))
 ball_speed_y = 5*random.choice((1,-1))
+player_score = 0
+computer_score = 5
 player1 = pygame.Rect(screen.get_width()/2-630, screen.get_height()/2-50,30,100)
 computer = pygame.Rect(screen.get_width()/2+600, screen.get_height()/2-50,30,100)
 
