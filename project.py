@@ -1,82 +1,103 @@
 import pygame
 import random
 
-# pygame setup
+# setup
 pygame.init()
 screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
 running = True
-ball = pygame.Rect(screen.get_width()/2-15, screen.get_height()/2-15,30,30)
-ball_speed_x = 5*random.choice((1,-1))
-ball_speed_y = 5*random.choice((1,-1))
+
+# ball
+ball = pygame.Rect(screen.get_width()/2-15, screen.get_height()/2-15, 30, 30)
+ball_speed_x = 5 * random.choice((1, -1))
+ball_speed_y = 5 * random.choice((1, -1))
+
+# players
 player_score = 0
-computer_score = 5
-player1 = pygame.Rect(screen.get_width()/2-630, screen.get_height()/2-50,30,100)
-computer = pygame.Rect(screen.get_width()/2+600, screen.get_height()/2-50,30,100)
+computer_score = 0
+player1 = pygame.Rect(50, screen.get_height()/2-50, 30, 100)
+computer = pygame.Rect(screen.get_width()-80, screen.get_height()/2-50, 30, 100)
 
 player_speedx = 0
 player_speedy = 0
 computer_speed = 5
+
+font = pygame.font.Font(None, 60)  # Score font
+
 while running:
-    # poll for events
-    # pygame.QUIT event means the user clicked X to close your window
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_UP or event.key == pygame.K_w:
-                player_speedy -=5
-            if event.key == pygame.K_DOWN or event.key == pygame.K_s:
+            if event.key in (pygame.K_UP, pygame.K_w):
+                player_speedy -= 5
+            if event.key in (pygame.K_DOWN, pygame.K_s):
                 player_speedy += 5
-            if event.key == pygame.K_LEFT or event.key == pygame.K_a:
-                player_speedx -=5
-            if event.key == pygame.K_RIGHT or event.key == pygame.K_d:
+            if event.key in (pygame.K_LEFT, pygame.K_a):
+                player_speedx -= 5
+            if event.key in (pygame.K_RIGHT, pygame.K_d):
                 player_speedx += 5
 
         if event.type == pygame.KEYUP:
-            if event.key == pygame.K_UP or event.key == pygame.K_w:
-                player_speedy +=5
-            if event.key == pygame.K_DOWN or event.key == pygame.K_s:
+            if event.key in (pygame.K_UP, pygame.K_w):
+                player_speedy += 5
+            if event.key in (pygame.K_DOWN, pygame.K_s):
                 player_speedy -= 5
-            if event.key == pygame.K_LEFT or event.key == pygame.K_a:
-                player_speedx +=5
-            if event.key == pygame.K_RIGHT or event.key == pygame.K_d:
+            if event.key in (pygame.K_LEFT, pygame.K_a):
+                player_speedx += 5
+            if event.key in (pygame.K_RIGHT, pygame.K_d):
                 player_speedx -= 5
 
-
+    # move paddles
     player1.centery += player_speedy
     player1.centerx += player_speedx
-    computer.centery += computer_speed
+
+    # computer AI follows ball
+    if computer.centery < ball.centery:
+        computer.centery += computer_speed
+    elif computer.centery > ball.centery:
+        computer.centery -= computer_speed
+
+    # move ball
     ball.centerx += ball_speed_x
     ball.centery += ball_speed_y
-    
-    if computer.top<0 or computer.bottom>screen.get_height():
-        computer.centery *= -1
-    
-    if ball.top<0:
-        ball_speed_y *= -1
-    if ball.bottom<screen.get_height():
-        ball_speed_y *= -1
-    if ball.left<0 or ball.right>screen.get_width():
-        ball.centerx = screen.get_width()/2
-        ball.centery = screen.get_height()/2
 
+    # ball collisions with walls
+    if ball.top <= 0 or ball.bottom >= screen.get_height():
+        ball_speed_y *= -1
+
+    # scoring
+    if ball.left <= 0:
+        computer_score += 1
+        ball.center = (screen.get_width()/2, screen.get_height()/2)
+        ball_speed_x *= random.choice((1, -1))
+        ball_speed_y *= random.choice((1, -1))
+
+    if ball.right >= screen.get_width():
+        player_score += 1
+        ball.center = (screen.get_width()/2, screen.get_height()/2)
+        ball_speed_x *= random.choice((1, -1))
+        ball_speed_y *= random.choice((1, -1))
+
+    # paddle collision
     if ball.colliderect(player1) or ball.colliderect(computer):
         ball_speed_x *= -1
-        ball_speed_y *= -1
 
-    # fill the screen with a color to wipe away anything from last frame
+    # draw
     screen.fill("blue")
+    pygame.draw.aaline(screen, "black", (screen.get_width()/2, 0), (screen.get_width()/2, screen.get_height()))
+    pygame.draw.ellipse(screen, "yellow", ball)
+    pygame.draw.rect(screen, "black", player1)
+    pygame.draw.rect(screen, "black", computer)
 
-    # RENDER YOUR GAME HERE
-    pygame.draw.aaline(screen, "black", (screen.get_width()/2,0), (screen.get_width()/2,screen.get_height()))
-    pygame.draw.rect(screen, "yellow", ball, border_radius=15)
-    pygame.draw.rect(screen, "black", player1, border_radius=15)
-    pygame.draw.rect(screen, "black", computer, border_radius=15)
-    # flip() the display to put your work on screen
+    # draw scores
+    player_text = font.render(str(player_score), True, "white")
+    computer_text = font.render(str(computer_score), True, "white")
+    screen.blit(player_text, (screen.get_width()/2 - 50, 20))
+    screen.blit(computer_text, (screen.get_width()/2 + 20, 20))
+
     pygame.display.flip()
-
-    clock.tick(60)  # limits FPS to 60
+    clock.tick(60)
 
 pygame.quit()
