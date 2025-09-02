@@ -30,34 +30,48 @@ while running:
             running = False
 
         if event.type == pygame.KEYDOWN:
-            if event.key in (pygame.K_UP, pygame.K_w):
+            if event.key in (pygame.K_UP):
                 player_speedy -= 5
-            if event.key in (pygame.K_DOWN, pygame.K_s):
+            if event.key in (pygame.K_DOWN):
                 player_speedy += 5
-            if event.key in (pygame.K_LEFT, pygame.K_a):
+            if event.key in (pygame.K_LEFT):
                 player_speedx -= 5
-            if event.key in (pygame.K_RIGHT, pygame.K_d):
+            if event.key in (pygame.K_RIGHT):
                 player_speedx += 5
 
         if event.type == pygame.KEYUP:
-            if event.key in (pygame.K_UP, pygame.K_w):
+            if event.key in (pygame.K_UP):
                 player_speedy += 5
-            if event.key in (pygame.K_DOWN, pygame.K_s):
+            if event.key in (pygame.K_DOWN):
                 player_speedy -= 5
-            if event.key in (pygame.K_LEFT, pygame.K_a):
+            if event.key in (pygame.K_LEFT):
                 player_speedx += 5
-            if event.key in (pygame.K_RIGHT, pygame.K_d):
+            if event.key in (pygame.K_RIGHT):
                 player_speedx -= 5
+
+        if event.type == pygame.KEYDOWN:
+            if event.key in (pygame.K_w):
+                computer_speedy -= 5
+            if event.key in (pygame.K_s):
+                computer_speedy += 5
+            if event.key in (pygame.K_a):
+                computer_speedx -= 5
+            if event.key in (pygame.K_d):
+                computer_speedx += 5
+
+        if event.type == pygame.KEYUP:
+            if event.key in (pygame.K_w):
+                computer_speedy += 5
+            if event.key in (pygame.K_s):
+                computer_speedy -= 5
+            if event.key in (pygame.K_a):
+                computer_speedx += 5
+            if event.key in (pygame.K_d):
+                computer_speedx -= 5
 
     # move paddles
     player1.centery += player_speedy
     player1.centerx += player_speedx
-
-    # computer AI follows ball
-    if computer.centery < ball.centery:
-        computer.centery += computer_speed
-    elif computer.centery > ball.centery:
-        computer.centery -= computer_speed
 
     # move ball
     ball.centerx += ball_speed_x
