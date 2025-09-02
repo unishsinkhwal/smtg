@@ -31,24 +31,22 @@ while running:
 
         # PLAYER 1 (Arrow keys)
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_UP:
-                player1_speed = -6
-            if event.key == pygame.K_DOWN:
-                player1_speed = 6
-        if event.type == pygame.KEYUP:
-            if event.key in (pygame.K_UP, pygame.K_DOWN):
-                player1_speed = 0
-
-        # PLAYER 2 (W/S keys)
-        if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_w:
-                player2_speed = -6
-            if event.key == pygame.K_s:
-                player2_speed = 6
-        if event.type == pygame.KEYUP:
-            if event.key in (pygame.K_w, pygame.K_s):
-                player2_speed = 0
-
+            if event.key == pygame.K_w: 
+                player2_speed = -6 
+            if event.key == pygame.K_s: 
+                    player2_speed = 6 
+        if event.type == pygame.KEYUP: 
+            if event.key in (pygame.K_w, pygame.K_s): 
+                     player2_speed = 0
+        # PLAYER 2 (W/S keys) 
+        if event.type == pygame.KEYDOWN: 
+            if event.key == pygame.K_UP: 
+                player1_speed = -6 
+            if event.key == pygame.K_DOWN: 
+                player1_speed = 6 
+        if event.type == pygame.KEYUP: 
+            if event.key in (pygame.K_UP, pygame.K_DOWN): player1_speed = 0
+            
     # move paddles
     player1.y += player1_speed
     player2.y += player2_speed
